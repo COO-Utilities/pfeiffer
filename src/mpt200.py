@@ -192,10 +192,13 @@ class MPT200PressureSensor(HardwareSensorBase):  # pylint: disable=too-many-inst
             # Check for errors
             if data == "NO_DEF":
                 self.report_error("undefined parameter number")
-            if data == "_RANGE":
+                data = None
+            elif data == "_RANGE":
                 self.report_error("data is out of range")
-            if data == "_LOGIC":
+                data = None
+            elif data == "_LOGIC":
                 self.report_error("logic access violation")
+                data = None
 
             # Confirm reply
             if int(addr) != self.address:
@@ -443,9 +446,9 @@ class MPT200PressureSensor(HardwareSensorBase):  # pylint: disable=too-many-inst
         # check gauge type
         if gtype.lower() in ["pirani", "cold_cathode"]:
             if gtype.lower() == "pirani":
-                send_retval = self._send_command("pressure_correction_factor_pirani")
+                send_retval = self._send_command("correction_factor_pirani")
             else:
-                send_retval = self._send_command("pressure_correction_factor_cold_cathode")
+                send_retval = self._send_command("correction_factor_cold_cathode")
             if send_retval:
                 rdata = self._read_reply()
                 if rdata is not None:
@@ -458,7 +461,7 @@ class MPT200PressureSensor(HardwareSensorBase):  # pylint: disable=too-many-inst
                 self.report_error("No response from MPT200 sensor")
             else:
                 self.report_error(
-                    f"Unable to send pressure_correction_factor_{gtype.lower()} command")
+                    f"Unable to send correction_factor_{gtype.lower()} command")
         else:
             self.report_error(
                 f"Invalid pressure correction factor type (pirani or cold_cathode): {gtype}")
