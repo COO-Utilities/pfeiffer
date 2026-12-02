@@ -192,10 +192,13 @@ class MPT200PressureSensor(HardwareSensorBase):  # pylint: disable=too-many-inst
             # Check for errors
             if data == "NO_DEF":
                 self.report_error("undefined parameter number")
-            if data == "_RANGE":
+                data = None
+            elif data == "_RANGE":
                 self.report_error("data is out of range")
-            if data == "_LOGIC":
+                data = None
+            elif data == "_LOGIC":
                 self.report_error("logic access violation")
+                data = None
 
             # Confirm reply
             if int(addr) != self.address:

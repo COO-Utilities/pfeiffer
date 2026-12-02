@@ -257,11 +257,18 @@ def test_read_reply_skips_invalid_chars(sensor):
 
 
 @pytest.mark.parametrize("code", ["NO_DEF", "_RANGE", "_LOGIC"])
-def test_read_reply_device_errors_are_returned(sensor, code):
-    """Device error strings are logged and passed through as data."""
+def test_read_reply_device_errors_return_none(sensor, code):
+    """Device error strings should be logged and treated as no data."""
     sensor.last_command_num = 740
     queue_reply(sensor, 740, code)
-    assert sensor._read_reply() == code
+    assert sensor._read_reply() is None
+
+
+@pytest.mark.parametrize("code", ["NO_DEF", "_RANGE", "_LOGIC"])
+def test_device_errors_propagate_to_getters(sensor, code):
+    """Public getters should return None when the gauge reports an error."""
+    queue_reply(sensor, 349, code)
+    assert sensor.read_device_name() is None
 
 
 def test_read_reply_stops_at_cr(sensor):
