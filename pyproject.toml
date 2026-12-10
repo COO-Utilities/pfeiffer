@@ -1,12 +1,13 @@
 [build-system]
 # Specifies the build system to use. 
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
 # Basic information about your project.
 name = "pfeiffer"
-version = "0.1.0" 
+# Version is taken from the latest git tag (e.g. v1.0.0) by setuptools-scm.
+dynamic = ["version"]
 dependencies = [
     "hardware_device_base@git+https://github.com/COO-Utilities/hardware_device_base.git@v1.0.2",
     "pyserial"
@@ -49,3 +50,6 @@ dev = [
   pythonpath = [
       "."
   ]
+
+[tool.setuptools_scm]
+# Empty section enables setuptools-scm; the version comes from git tags.
