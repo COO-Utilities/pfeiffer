@@ -1,4 +1,7 @@
 # pfeiffer
+
+[![TeamCity](https://img.shields.io/github/checks-status/COO-Utilities/pfeiffer/main?label=TeamCity)](http://plum.caltech.edu:8112/buildConfiguration/CooUtilities_pfeiffer) [![version](https://img.shields.io/github/v/tag/COO-Utilities/pfeiffer?sort=semver&label=version)](https://github.com/COO-Utilities/pfeiffer/tags) ![python](https://img.shields.io/badge/python-%E2%89%A53.10-blue) <!-- teamcity-status -->
+
 Pfeiffer pressure gauge modules
 
 This repository provides two modules for communicating with Pfeiffer vacuum
